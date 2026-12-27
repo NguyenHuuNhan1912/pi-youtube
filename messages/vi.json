@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "slogan": "Video của bạn. Âm nhạc của bạn. Thế giới của bạn.",
+    "description": "Xem video, nghe nhạc và sắp xếp mọi thứ theo cách của bạn, với nội dung từ YouTube."
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "quickLabel": "Điều hướng nhanh",
+    "home": "Trang chủ",
+    "shorts": "Shorts",
+    "explore": "Khám phá",
+    "subscriptions": "Kênh đăng ký",
+    "music": "Âm nhạc",
+    "personal": "Của bạn",
+    "history": "Lịch sử xem",
+    "playlists": "Danh sách phát",
+    "watchLater": "Xem sau",
+    "liked": "Video đã thích",
+    "favorites": "Yêu thích",
+    "categories": "Chủ đề",
+    "gaming": "Trò chơi",
+    "movies": "Phim ảnh",
+    "news": "Tin tức",
+    "learning": "Học tập",
+    "technology": "Công nghệ",
+    "sports": "Thể thao",
+    "entertainment": "Giải trí",
+    "signIn": "Đăng nhập"
+  },
+  "header": {
+    "home": "Pi YouTube, về trang chủ",
+    "skip": "Đến nội dung chính",
+    "toggleSidebar": "Mở hoặc thu gọn menu",
+    "closeMenu": "Đóng menu",
+    "menuDescription": "Các mục điều hướng của Pi YouTube",
+    "notifications": "Thông báo",
+    "notificationsEmpty": "Chưa có thông báo",
+    "notificationsHint": "Khi có cập nhật về tài khoản hoặc danh sách phát, bạn sẽ thấy ở đây.",
+    "account": "Tài khoản",
+    "guest": "Khách",
+    "guestHint": "Dữ liệu của bạn được lưu trên thiết bị này."
+  },
+  "search": {
+    "label": "Tìm kiếm",
+    "placeholder": "Tìm video, kênh, bài hát",
+    "open": "Mở tìm kiếm",
+    "close": "Đóng tìm kiếm",
+    "submit": "Tìm",
+    "clear": "Xóa nội dung tìm kiếm",
+    "voice": "Tìm bằng giọng nói",
+    "listening": "Đang nghe…",
+    "removeEntry": "Xóa “{query}” khỏi lịch sử",
+    "emptyTitle": "Bạn muốn tìm gì?",
+    "emptyBody": "Nhập từ khóa vào ô tìm kiếm phía trên.",
+    "suggestions": "Gợi ý tìm kiếm"
+  },
+  "home": {
+    "popular": "Phổ biến trên YouTube",
+    "popularHint": "Từ bảng xếp hạng âm nhạc, phim và trò chơi trong khu vực của bạn"
+  },
+  "video": {
+    "views": "{count, plural, other {{formatted} lượt xem}}"
+  },
+  "setup": {
+    "title": "Kết nối với YouTube để bắt đầu",
+    "body": "Pi YouTube lấy video qua YouTube Data API chính thức và cần một API key của riêng bạn. Key chỉ nằm trên máy chủ, không gửi tới trình duyệt.",
+    "action": "Mở Google Cloud Console",
+    "step1": "Bật YouTube Data API v3 trong Google Cloud Console rồi tạo một API key.",
+    "step2": "Sao chép <code>.env.example</code> thành <code>.env.local</code> và điền key vào <code>YOUTUBE_API_KEY</code>.",
+    "step3": "Khởi động lại máy chủ rồi tải lại trang này."
+  },
+  "state": {
+    "retry": "Thử lại",
+    "backHome": "Về trang chủ",
+    "notFoundTitle": "Không tìm thấy trang này",
+    "notFoundBody": "Liên kết có thể đã sai hoặc trang đã được chuyển đi.",
+    "errors": {
+      "invalidKey": {
+        "title": "API key không hợp lệ",
+        "body": "YouTube từ chối key hiện tại. Hãy kiểm tra lại YOUTUBE_API_KEY rồi khởi động lại máy chủ."
+      },
+      "quotaExceeded": {
+        "title": "Đã hết hạn mức YouTube hôm nay",
+        "body": "Hạn mức được làm mới vào nửa đêm giờ Thái Bình Dương. Hãy quay lại sau."
+      },
+      "forbidden": {
+        "title": "YouTube không cho phép yêu cầu này",
+        "body": "Hãy kiểm tra YouTube Data API v3 đã được bật và key không bị giới hạn sai."
+      },
+      "notFound": {
+        "title": "Không có video nào ở đây",
+        "body": "YouTube không trả về nội dung cho khu vực này."
+      },
+      "network": {
+        "title": "Không kết nối được với YouTube",
+        "body": "Hãy kiểm tra kết nối mạng rồi thử lại."
+      },
+      "unexpected": {
+        "title": "Không tải được nội dung",
+        "body": "Đã xảy ra lỗi ngoài dự kiến. Hãy thử lại sau ít phút."
+      },
+      "signInRequired": {
+        "title": "Bạn cần đăng nhập",
+        "body": "Đăng nhập với Google để dùng tính năng này."
+      },
+      "youtubeNotConnected": {
+        "title": "Chưa kết nối YouTube",
+        "body": "Kết nối tài khoản YouTube trong Cài đặt để dùng tính năng này."
+      },
+      "insufficientScope": {
+        "title": "Cần thêm quyền",
+        "body": "Hãy cho phép Pi YouTube quản lý YouTube trong Cài đặt."
+      },
+      "authExpired": {
+        "title": "Kết nối YouTube đã hết hạn",
+        "body": "Hãy kết nối lại tài khoản trong Cài đặt."
+      },
+      "commentsDisabled": {
+        "title": "Bình luận đã bị tắt",
+        "body": "Chủ sở hữu đã tắt bình luận cho video này."
+      },
+      "invalidRequest": {
+        "title": "Yêu cầu không hợp lệ",
+        "body": "Hãy tải lại trang rồi thử lại."
+      },
+      "configurationRequired": {
+        "title": "Kết nối với YouTube để bắt đầu",
+        "body": "Pi YouTube lấy video qua YouTube Data API chính thức và cần một API key của riêng bạn. Key chỉ nằm trên máy chủ, không gửi tới trình duyệt."
+      }
+    },
+    "openSettings": "Mở Cài đặt"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "appearance": "Giao diện",
+    "theme": "Chủ đề màu",
+    "themeHint": "“Hệ thống” sẽ đổi sáng tối cùng thiết bị của bạn.",
+    "themes": {
+      "light": "Sáng",
+      "dark": "Tối",
+      "system": "Hệ thống"
+    },
+    "language": "Ngôn ngữ",
+    "privacy": "Quyền riêng tư",
+    "privacyHint": "Dữ liệu này chỉ nằm trên thiết bị của bạn.",
+    "searchHistory": "Lịch sử tìm kiếm",
+    "searchHistoryCount": "{count, plural, =0 {Chưa có từ khóa nào} other {# từ khóa đã lưu}}",
+    "clearSearchHistory": "Xóa lịch sử tìm kiếm",
+    "searchHistoryCleared": "Đã xóa lịch sử tìm kiếm",
+    "about": "Giới thiệu",
+    "version": "Phiên bản {version}",
+    "aboutBody": "Pi YouTube sử dụng YouTube API Services và không phải sản phẩm của YouTube hay Google. Khi dùng Pi YouTube, bạn đồng ý với Điều khoản dịch vụ của YouTube.",
+    "youtubeTerms": "Điều khoản dịch vụ của YouTube",
+    "googlePrivacy": "Chính sách quyền riêng tư của Google",
+    "accent": "Màu nhấn",
+    "accents": {
+      "green": "Xanh lá",
+      "teal": "Xanh ngọc",
+      "violet": "Tím"
+    },
+    "density": "Mật độ video",
+    "densities": {
+      "comfortable": "Thoáng",
+      "compact": "Gọn"
+    },
+    "playback": "Phát video",
+    "autoplay": "Tự phát khi mở video",
+    "autoplayHint": "Trình duyệt có thể vẫn yêu cầu bạn nhấn phát.",
+    "autoNext": "Tự chuyển sang video tiếp theo trong hàng chờ",
+    "miniPlayer": "Trình phát thu nhỏ",
+    "miniPlayerHint": "Tiếp tục xem trong góc màn hình khi bạn rời trang xem.",
+    "resume": "Phát tiếp từ chỗ đang xem dở",
+    "speed": "Tốc độ phát mặc định",
+    "background": "Phát nền và hình trong hình",
+    "backgroundBody": "YouTube không cho phép ứng dụng khác phát video dưới nền. Nhạc trên thiết bị của bạn thì phát nền được.",
+    "pipSupported": "Trình duyệt này hỗ trợ hình trong hình. Hãy dùng nút của trình duyệt trên video.",
+    "pipUnsupported": "Trình duyệt này không hỗ trợ hình trong hình.",
+    "mediaSupported": "Có thể điều khiển nhạc trên thiết bị từ màn hình khóa.",
+    "mediaUnsupported": "Trình duyệt này không hỗ trợ điều khiển từ màn hình khóa.",
+    "watchHistory": "Lịch sử xem",
+    "watchHistoryCount": "{count, plural, =0 {Chưa có video nào} other {# video}}",
+    "localData": "Dữ liệu trên thiết bị",
+    "localDataHint": "Lịch sử, danh sách phát, mục đã lưu, kênh theo dõi, tệp nhạc và cài đặt.",
+    "clearAll": "Xóa toàn bộ dữ liệu",
+    "clearAllConfirm": "Xóa toàn bộ dữ liệu Pi YouTube trên thiết bị này? Bạn không thể hoàn tác việc này."
+  },
+  "common": {
+    "comingSoon": "Sắp có",
+    "loadMore": "Xem thêm",
+    "loading": "Đang tải…",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "create": "Tạo",
+    "close": "Đóng",
+    "edit": "Chỉnh sửa",
+    "more": "Tùy chọn cho {title}",
+    "seeAll": "Xem tất cả"
+  },
+  "actions": {
+    "watchLaterAdd": "Lưu vào Xem sau",
+    "watchLaterRemove": "Bỏ khỏi Xem sau",
+    "favoriteAdd": "Thêm vào Yêu thích",
+    "favoriteRemove": "Bỏ khỏi Yêu thích",
+    "saveToPlaylist": "Lưu vào danh sách phát",
+    "playNext": "Phát tiếp theo",
+    "addToQueue": "Thêm vào hàng chờ",
+    "share": "Chia sẻ",
+    "hide": "Ẩn video này",
+    "remove": "Xóa khỏi danh sách",
+    "openOnYouTube": "Mở trên YouTube",
+    "savedWatchLater": "Đã lưu vào Xem sau",
+    "removedWatchLater": "Đã bỏ khỏi Xem sau",
+    "savedFavorite": "Đã thêm vào Yêu thích",
+    "removedFavorite": "Đã bỏ khỏi Yêu thích",
+    "queued": "Đã thêm vào hàng chờ",
+    "linkCopied": "Đã sao chép liên kết",
+    "hidden": "Đã ẩn video"
+  },
+  "player": {
+    "title": "Trình phát",
+    "listen": "Màn hình tối",
+    "listenExit": "Thoát màn hình tối",
+    "listenEmpty": "Chưa có bài nào để nghe",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "next": "Bài tiếp theo",
+    "previous": "Bài trước",
+    "seek": "Vị trí phát",
+    "volume": "Âm lượng",
+    "mute": "Tắt tiếng",
+    "unmute": "Bật tiếng",
+    "shuffle": "Phát ngẫu nhiên",
+    "repeatOff": "Lặp lại: tắt",
+    "repeatAll": "Lặp lại: tất cả",
+    "repeatOne": "Lặp lại: một bài",
+    "queue": "Hàng chờ",
+    "restore": "Mở trang xem",
+    "close": "Đóng trình phát",
+    "untitled": "Video YouTube",
+    "errors": {
+      "unavailable": "Video này không còn hoặc đang ở chế độ riêng tư.",
+      "embed": "Chủ sở hữu không cho phép phát video này ngoài YouTube.",
+      "generic": "Không phát được video này. Hãy thử lại hoặc mở trên YouTube."
+    }
+  },
+  "queue": {
+    "title": "Hàng chờ",
+    "empty": "Hàng chờ đang trống",
+    "emptyHint": "Chọn “Thêm vào hàng chờ” trên một video để nghe hoặc xem liên tục.",
+    "clear": "Xóa hàng chờ",
+    "remove": "Xóa “{title}” khỏi hàng chờ",
+    "moveUp": "Chuyển “{title}” lên trên",
+    "moveDown": "Chuyển “{title}” xuống dưới",
+    "drag": "Kéo để sắp xếp"
+  },
+  "watch": {
+    "description": "Mô tả",
+    "showMore": "Hiện thêm",
+    "showLess": "Thu gọn",
+    "comments": "Bình luận",
+    "commentPlaceholder": "Viết bình luận công khai trên YouTube",
+    "post": "Đăng lên YouTube",
+    "commentPosted": "Đã đăng bình luận lên YouTube",
+    "commentConnect": "Kết nối YouTube để bình luận",
+    "noComments": "Chưa có bình luận nào.",
+    "sortTop": "Nổi bật",
+    "sortNew": "Mới nhất",
+    "replies": "{count, plural, other {# câu trả lời}}",
+    "hideReplies": "Ẩn câu trả lời",
+    "moreFrom": "Video khác từ {channel}",
+    "popular": "Đang phổ biến",
+    "like": "Thích trên YouTube",
+    "unlike": "Bỏ thích trên YouTube",
+    "likeConnect": "Kết nối YouTube để thích video",
+    "follow": "Theo dõi",
+    "following": "Đang theo dõi",
+    "subscribe": "Đăng ký trên YouTube",
+    "subscribed": "Đã đăng ký trên YouTube",
+    "subscribers": "{count, plural, other {{formatted} người đăng ký}}",
+    "notEmbeddable": "Chủ sở hữu chỉ cho phép xem video này trên YouTube.",
+    "restricted": "Video này có thể không xem được ở khu vực của bạn.",
+    "reply": "Trả lời"
+  },
+  "channel": {
+    "videos": "Video",
+    "playlists": "Danh sách phát",
+    "about": "Giới thiệu",
+    "videoCount": "{count, plural, other {{formatted} video}}",
+    "joined": "Tham gia ngày {date}",
+    "noDescription": "Kênh này chưa có phần giới thiệu.",
+    "noPlaylists": "Kênh này chưa có danh sách phát công khai."
+  },
+  "explore": {
+    "hint": "Chọn một chủ đề hoặc xem các bảng xếp hạng hiện tại.",
+    "chartHint": "Bảng xếp hạng của YouTube trong khu vực của bạn",
+    "weekHint": "Được xem nhiều nhất trong 7 ngày qua"
+  },
+  "filters": {
+    "title": "Bộ lọc",
+    "type": "Loại",
+    "any": "Tất cả",
+    "video": "Video",
+    "channel": "Kênh",
+    "playlist": "Danh sách phát",
+    "date": "Ngày tải lên",
+    "today": "Hôm nay",
+    "week": "Tuần này",
+    "month": "Tháng này",
+    "year": "Năm nay",
+    "duration": "Thời lượng",
+    "short": "Dưới 4 phút",
+    "medium": "4 đến 20 phút",
+    "long": "Trên 20 phút",
+    "feature": "Tính năng",
+    "live": "Trực tiếp",
+    "hd": "HD",
+    "captions": "Có phụ đề",
+    "sort": "Sắp xếp",
+    "relevance": "Liên quan nhất",
+    "newest": "Mới nhất",
+    "viewCount": "Lượt xem",
+    "rating": "Đánh giá",
+    "topic": "Chủ đề",
+    "music": "Âm nhạc",
+    "resultsFor": "Kết quả cho “{query}”",
+    "noResults": "Không có kết quả cho “{query}”",
+    "noResultsHint": "Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc."
+  },
+  "shorts": {
+    "hint": "Video ngắn dưới 3 phút, được xem nhiều trong tuần qua",
+    "previous": "Video trước",
+    "next": "Video tiếp theo"
+  },
+  "feed": {
+    "all": "Tất cả kênh",
+    "filter": "Lọc theo kênh",
+    "emptyTitle": "Bạn chưa theo dõi kênh nào",
+    "emptyBody": "Theo dõi một kênh để thấy video mới của họ ở đây, hoặc kết nối YouTube để dùng danh sách đăng ký của bạn.",
+    "local": "Theo dõi trên thiết bị này",
+    "youtube": "Đăng ký trên YouTube",
+    "latest": "Video mới nhất",
+    "channels": "Kênh"
+  },
+  "playlists": {
+    "create": "Tạo danh sách phát",
+    "name": "Tên",
+    "description": "Mô tả",
+    "privacy": "Quyền xem",
+    "private": "Riêng tư",
+    "public": "Công khai",
+    "unlisted": "Không công khai",
+    "where": "Nơi lưu",
+    "local": "Trên thiết bị này",
+    "youtube": "Trên YouTube",
+    "localHint": "Chỉ có trên trình duyệt này.",
+    "emptyTitle": "Chưa có danh sách phát",
+    "emptyBody": "Tạo danh sách để gom các video bạn muốn xem hoặc nghe cùng nhau.",
+    "count": "{count, plural, other {# video}}",
+    "rename": "Sửa thông tin",
+    "delete": "Xóa danh sách phát",
+    "deleteConfirm": "Xóa “{name}”? Bạn không thể hoàn tác việc này.",
+    "playAll": "Phát tất cả",
+    "created": "Đã tạo “{name}”",
+    "updated": "Đã lưu thay đổi",
+    "deleted": "Đã xóa “{name}”",
+    "added": "Đã thêm vào “{name}”",
+    "removed": "Đã xóa khỏi “{name}”",
+    "addTo": "Lưu vào danh sách phát",
+    "emptyList": "Danh sách này chưa có video",
+    "emptyListHint": "Mở tùy chọn của một video rồi chọn “Lưu vào danh sách phát”.",
+    "notFound": "Không tìm thấy danh sách phát này",
+    "connectHint": "Kết nối YouTube để quản lý danh sách phát trên tài khoản của bạn."
+  },
+  "history": {
+    "hint": "Lịch sử này chỉ gồm những gì bạn xem trên Pi YouTube, không phải lịch sử trong tài khoản YouTube.",
+    "clear": "Xóa lịch sử xem",
+    "clearConfirm": "Xóa toàn bộ lịch sử xem trên thiết bị này?",
+    "cleared": "Đã xóa lịch sử xem",
+    "emptyTitle": "Chưa có gì trong lịch sử",
+    "emptyBody": "Video bạn xem sẽ xuất hiện ở đây.",
+    "search": "Tìm trong lịch sử",
+    "continue": "Xem tiếp"
+  },
+  "library": {
+    "hint": "Lưu trên thiết bị này. YouTube không chia sẻ danh sách Xem sau của tài khoản với ứng dụng khác.",
+    "search": "Tìm trong danh sách",
+    "sort": "Sắp xếp",
+    "sortNewest": "Mới thêm",
+    "sortOldest": "Thêm lâu nhất",
+    "sortTitle": "Tên A đến Z",
+    "markWatched": "Đánh dấu đã xem",
+    "markUnwatched": "Đánh dấu chưa xem",
+    "watched": "Đã xem",
+    "emptyTitle": "Danh sách đang trống",
+    "emptyBody": "Mở tùy chọn của một video để lưu vào đây.",
+    "noMatch": "Không có video nào khớp"
+  },
+  "music": {
+    "hint": "Nhạc phổ biến, những gì bạn vừa nghe và nhạc của riêng bạn",
+    "popular": "Nhạc phổ biến",
+    "artists": "Nghệ sĩ trong bảng xếp hạng",
+    "recent": "Nghe gần đây",
+    "favorites": "Bài hát yêu thích",
+    "searchPlaceholder": "Tìm bài hát, nghệ sĩ",
+    "myAudio": "Nhạc trên thiết bị",
+    "myAudioHint": "Thêm tệp nhạc bạn sở hữu. Tệp chỉ nằm trong trình duyệt này và phát được cả khi khóa màn hình.",
+    "addFiles": "Thêm tệp nhạc",
+    "added": "{count, plural, other {Đã thêm # bài}}",
+    "notAudio": "Trình duyệt không phát được tệp này: {name}",
+    "storageFull": "Thiết bị không đủ chỗ để lưu tệp này."
+  },
+  "auth": {
+    "welcome": "Chào mừng đến với Pi YouTube",
+    "google": "Tiếp tục với Google",
+    "guest": "Tiếp tục với tư cách khách",
+    "guestNote": "Khách vẫn xem, tìm kiếm và lưu danh sách trên thiết bị này.",
+    "agree": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+    "notConfigured": "Đăng nhập Google chưa được thiết lập trên máy chủ này. Hãy điền các biến Google và SESSION_SECRET trong .env.local.",
+    "errors": {
+      "denied": "Bạn đã hủy đăng nhập với Google.",
+      "expired": "Phiên đăng nhập đã hết hạn. Hãy thử lại.",
+      "failed": "Google không hoàn tất được đăng nhập. Hãy thử lại."
+    }
+  },
+  "account": {
+    "title": "Tài khoản kết nối",
+    "google": "Tài khoản Google",
+    "youtube": "Tài khoản YouTube",
+    "notSignedIn": "Chưa đăng nhập",
+    "notConnected": "Chưa kết nối",
+    "signInFirst": "Đăng nhập trước khi kết nối YouTube.",
+    "connect": "Kết nối YouTube",
+    "connectHint": "Chỉ xem: đọc danh sách đăng ký, danh sách phát và video đã thích của bạn.",
+    "allowManage": "Cho phép quản lý",
+    "manageHint": "Thêm quyền thích, bình luận, đăng ký kênh và sửa danh sách phát.",
+    "reconnect": "Kết nối lại",
+    "disconnect": "Ngắt kết nối",
+    "permissions": "Quyền đã cấp",
+    "permissionRead": "Xem dữ liệu YouTube",
+    "permissionManage": "Quản lý dữ liệu YouTube",
+    "signOut": "Đăng xuất",
+    "likedEmpty": "Bạn chưa thích video nào trên YouTube.",
+    "likedConnect": "Kết nối YouTube để xem các video bạn đã thích."
+  },
+  "notices": {
+    "markRead": "Xóa tất cả",
+    "signedIn": "Đã đăng nhập với tên {name}",
+    "youtubeConnected": "Đã kết nối YouTube",
+    "youtubeDisconnected": "Đã ngắt kết nối YouTube",
+    "permissionExpired": "Quyền truy cập YouTube đã hết hạn. Hãy kết nối lại.",
+    "playlistCreated": "Đã tạo danh sách phát “{name}”",
+    "playbackError": "Không phát được “{name}”"
+  },
+  "legal": {
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách quyền riêng tư",
+    "termsBody": {
+      "p1": "Pi YouTube giúp bạn tìm, xem và sắp xếp nội dung từ YouTube. Video được phát bằng trình phát chính thức của YouTube và thuộc về chủ sở hữu của chúng.",
+      "p2": "Khi dùng Pi YouTube, bạn cũng chịu ràng buộc bởi Điều khoản dịch vụ của YouTube.",
+      "p3": "Không dùng Pi YouTube để tải video, tách âm thanh, chặn quảng cáo hoặc vượt qua giới hạn của YouTube.",
+      "p4": "Bạn chỉ nên thêm những tệp nhạc mà mình có quyền sử dụng."
+    },
+    "privacyBody": {
+      "p1": "Lịch sử xem, lịch sử tìm kiếm, danh sách phát, mục yêu thích, tệp nhạc và cài đặt được lưu trong trình duyệt của bạn, không gửi tới máy chủ của chúng tôi.",
+      "p2": "Khi đăng nhập, tên, email và ảnh đại diện Google của bạn được lưu trong một cookie mã hóa trên trình duyệt. Chúng tôi không lưu các thông tin này trong cơ sở dữ liệu.",
+      "p3": "Khi kết nối YouTube, mã truy cập cũng nằm trong cookie mã hóa và chỉ dùng cho những thao tác bạn yêu cầu qua YouTube API Services.",
+      "p4": "Bạn có thể ngắt kết nối YouTube trong Cài đặt hoặc tại trang quyền bảo mật của Google, và xóa dữ liệu trên thiết bị bất cứ lúc nào.",
+      "p5": "Trình phát YouTube có thể thu thập dữ liệu theo Chính sách quyền riêng tư của Google."
+    },
+    "googlePermissions": "Trang quyền bảo mật của Google"
+  }
+}

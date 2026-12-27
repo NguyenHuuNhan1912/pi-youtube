@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "slogan": "あなたの動画。あなたの音楽。あなたの世界。",
+    "description": "YouTube のコンテンツで動画や音楽を楽しみ、自分好みに整理できます。"
+  },
+  "nav": {
+    "label": "メインナビゲーション",
+    "quickLabel": "クイックナビゲーション",
+    "home": "ホーム",
+    "shorts": "Shorts",
+    "explore": "探索",
+    "subscriptions": "登録チャンネル",
+    "music": "音楽",
+    "personal": "マイページ",
+    "history": "視聴履歴",
+    "playlists": "再生リスト",
+    "watchLater": "後で見る",
+    "liked": "高く評価した動画",
+    "favorites": "お気に入り",
+    "categories": "トピック",
+    "gaming": "ゲーム",
+    "movies": "映画",
+    "news": "ニュース",
+    "learning": "学び",
+    "technology": "テクノロジー",
+    "sports": "スポーツ",
+    "entertainment": "エンタメ",
+    "signIn": "ログイン"
+  },
+  "header": {
+    "home": "Pi YouTube ホームへ",
+    "skip": "メインコンテンツへ移動",
+    "toggleSidebar": "メニューを開閉",
+    "closeMenu": "メニューを閉じる",
+    "menuDescription": "Pi YouTube のナビゲーションリンク",
+    "notifications": "通知",
+    "notificationsEmpty": "通知はまだありません",
+    "notificationsHint": "アカウントや再生リストの更新がここに表示されます。",
+    "account": "アカウント",
+    "guest": "ゲスト",
+    "guestHint": "データはこの端末に保存されます。"
+  },
+  "search": {
+    "label": "検索",
+    "placeholder": "動画、チャンネル、曲を検索",
+    "open": "検索を開く",
+    "close": "検索を閉じる",
+    "submit": "検索",
+    "clear": "検索文字を消去",
+    "voice": "音声で検索",
+    "listening": "聞き取り中…",
+    "removeEntry": "「{query}」を履歴から削除",
+    "emptyTitle": "何をお探しですか？",
+    "emptyBody": "上の検索ボックスにキーワードを入力してください。",
+    "suggestions": "検索候補"
+  },
+  "home": {
+    "popular": "YouTube で人気",
+    "popularHint": "お住まいの地域の音楽、映画、ゲームのチャートから"
+  },
+  "video": {
+    "views": "{count, plural, other {{formatted} 回視聴}}"
+  },
+  "setup": {
+    "title": "YouTube に接続して始めましょう",
+    "body": "Pi YouTube は公式の YouTube Data API で動画を取得するため、ご自身の API キーが必要です。キーはサーバーだけに置かれ、ブラウザには送信されません。",
+    "action": "Google Cloud Console を開く",
+    "step1": "Google Cloud Console で YouTube Data API v3 を有効にし、API キーを作成します。",
+    "step2": "<code>.env.example</code> を <code>.env.local</code> にコピーし、キーを <code>YOUTUBE_API_KEY</code> に入力します。",
+    "step3": "サーバーを再起動し、このページを再読み込みします。"
+  },
+  "state": {
+    "retry": "再試行",
+    "backHome": "ホームに戻る",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundBody": "リンクが間違っているか、ページが移動した可能性があります。",
+    "errors": {
+      "invalidKey": {
+        "title": "API キーが無効です",
+        "body": "現在のキーは YouTube に拒否されました。YOUTUBE_API_KEY を確認し、サーバーを再起動してください。"
+      },
+      "quotaExceeded": {
+        "title": "本日の YouTube 割り当てを使い切りました",
+        "body": "割り当ては太平洋時間の午前 0 時にリセットされます。後でもう一度お試しください。"
+      },
+      "forbidden": {
+        "title": "YouTube がこのリクエストを許可しませんでした",
+        "body": "YouTube Data API v3 が有効で、キーの制限が正しいか確認してください。"
+      },
+      "notFound": {
+        "title": "動画がありません",
+        "body": "この地域のコンテンツは YouTube から返されませんでした。"
+      },
+      "network": {
+        "title": "YouTube に接続できません",
+        "body": "接続を確認して、もう一度お試しください。"
+      },
+      "unexpected": {
+        "title": "コンテンツを読み込めませんでした",
+        "body": "予期しないエラーが発生しました。数分後にもう一度お試しください。"
+      },
+      "signInRequired": {
+        "title": "ログインが必要です",
+        "body": "この機能を使うには、Google でログインしてください。"
+      },
+      "youtubeNotConnected": {
+        "title": "YouTube に接続されていません",
+        "body": "この機能を使うには、設定で YouTube アカウントを接続してください。"
+      },
+      "insufficientScope": {
+        "title": "追加の権限が必要です",
+        "body": "設定で Pi YouTube に YouTube の管理を許可してください。"
+      },
+      "authExpired": {
+        "title": "YouTube との接続の有効期限が切れました",
+        "body": "設定でアカウントを再接続してください。"
+      },
+      "commentsDisabled": {
+        "title": "コメントはオフになっています",
+        "body": "所有者がこの動画のコメントをオフにしています。"
+      },
+      "invalidRequest": {
+        "title": "無効なリクエストです",
+        "body": "ページを再読み込みして、もう一度お試しください。"
+      },
+      "configurationRequired": {
+        "title": "YouTube に接続して始めましょう",
+        "body": "Pi YouTube は公式の YouTube Data API で動画を取得するため、ご自身の API キーが必要です。キーはサーバーだけに置かれ、ブラウザには送信されません。"
+      }
+    },
+    "openSettings": "設定を開く"
+  },
+  "settings": {
+    "title": "設定",
+    "appearance": "外観",
+    "theme": "テーマ",
+    "themeHint": "「システム」は端末に合わせてライトとダークを切り替えます。",
+    "themes": {
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "システム"
+    },
+    "language": "言語",
+    "privacy": "プライバシー",
+    "privacyHint": "このデータはお使いの端末にのみ存在します。",
+    "searchHistory": "検索履歴",
+    "searchHistoryCount": "{count, plural, =0 {保存された検索はありません} other {保存された検索：# 件}}",
+    "clearSearchHistory": "検索履歴を消去",
+    "searchHistoryCleared": "検索履歴を消去しました",
+    "about": "このアプリについて",
+    "version": "バージョン {version}",
+    "aboutBody": "Pi YouTube は YouTube API Services を使用しており、YouTube または Google の製品ではありません。Pi YouTube を使用すると、YouTube 利用規約に同意したことになります。",
+    "youtubeTerms": "YouTube 利用規約",
+    "googlePrivacy": "Google プライバシーポリシー",
+    "accent": "アクセントカラー",
+    "accents": {
+      "green": "グリーン",
+      "teal": "ティール",
+      "violet": "バイオレット"
+    },
+    "density": "動画の表示密度",
+    "densities": {
+      "comfortable": "ゆったり",
+      "compact": "コンパクト"
+    },
+    "playback": "再生",
+    "autoplay": "動画を開いたら自動再生",
+    "autoplayHint": "ブラウザによっては、再生ボタンを押す必要があります。",
+    "autoNext": "キューの次の動画を続けて再生",
+    "miniPlayer": "ミニプレーヤー",
+    "miniPlayerHint": "再生ページを離れても、画面の隅で視聴を続けられます。",
+    "resume": "前回の続きから再生",
+    "speed": "デフォルトの再生速度",
+    "background": "バックグラウンド再生とピクチャー イン ピクチャー",
+    "backgroundBody": "YouTube は、他のアプリによる動画のバックグラウンド再生を許可していません。端末内の音楽はバックグラウンドで再生できます。",
+    "pipSupported": "このブラウザはピクチャー イン ピクチャーに対応しています。動画上に表示されるブラウザのボタンを使ってください。",
+    "pipUnsupported": "このブラウザはピクチャー イン ピクチャーに対応していません。",
+    "mediaSupported": "端末内の音楽はロック画面から操作できます。",
+    "mediaUnsupported": "このブラウザはロック画面での操作に対応していません。",
+    "watchHistory": "視聴履歴",
+    "watchHistoryCount": "{count, plural, =0 {動画はありません} other {# 本の動画}}",
+    "localData": "この端末のデータ",
+    "localDataHint": "履歴、再生リスト、保存した項目、フォロー中のチャンネル、音楽ファイル、設定。",
+    "clearAll": "すべてのデータを削除",
+    "clearAllConfirm": "この端末の Pi YouTube のデータをすべて削除しますか？この操作は元に戻せません。"
+  },
+  "common": {
+    "comingSoon": "近日公開",
+    "loadMore": "もっと見る",
+    "loading": "読み込み中…",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "create": "作成",
+    "close": "閉じる",
+    "edit": "編集",
+    "more": "「{title}」のオプション",
+    "seeAll": "すべて表示"
+  },
+  "actions": {
+    "watchLaterAdd": "「後で見る」に保存",
+    "watchLaterRemove": "「後で見る」から削除",
+    "favoriteAdd": "お気に入りに追加",
+    "favoriteRemove": "お気に入りから削除",
+    "saveToPlaylist": "再生リストに保存",
+    "playNext": "次に再生",
+    "addToQueue": "キューに追加",
+    "share": "共有",
+    "hide": "この動画を非表示",
+    "remove": "リストから削除",
+    "openOnYouTube": "YouTube で開く",
+    "savedWatchLater": "「後で見る」に保存しました",
+    "removedWatchLater": "「後で見る」から削除しました",
+    "savedFavorite": "お気に入りに追加しました",
+    "removedFavorite": "お気に入りから削除しました",
+    "queued": "キューに追加しました",
+    "linkCopied": "リンクをコピーしました",
+    "hidden": "動画を非表示にしました"
+  },
+  "player": {
+    "title": "プレーヤー",
+    "listen": "ダーク画面",
+    "listenExit": "ダーク画面を終了",
+    "listenEmpty": "再生できる曲はまだありません",
+    "play": "再生",
+    "pause": "一時停止",
+    "next": "次へ",
+    "previous": "前へ",
+    "seek": "再生位置",
+    "volume": "音量",
+    "mute": "ミュート",
+    "unmute": "ミュートを解除",
+    "shuffle": "シャッフル",
+    "repeatOff": "リピート：オフ",
+    "repeatAll": "リピート：すべて",
+    "repeatOne": "リピート：1 件",
+    "queue": "キュー",
+    "restore": "再生ページを開く",
+    "close": "プレーヤーを閉じる",
+    "untitled": "YouTube 動画",
+    "errors": {
+      "unavailable": "この動画は削除されたか、非公開です。",
+      "embed": "所有者が YouTube 以外でのこの動画の再生を許可していません。",
+      "generic": "この動画を再生できません。もう一度試すか、YouTube で開いてください。"
+    }
+  },
+  "queue": {
+    "title": "キュー",
+    "empty": "キューは空です",
+    "emptyHint": "動画の「キューに追加」を選ぶと、続けて再生できます。",
+    "clear": "キューを消去",
+    "remove": "「{title}」をキューから削除",
+    "moveUp": "「{title}」を上へ移動",
+    "moveDown": "「{title}」を下へ移動",
+    "drag": "ドラッグして並べ替え"
+  },
+  "watch": {
+    "description": "説明",
+    "showMore": "もっと見る",
+    "showLess": "一部を表示",
+    "comments": "コメント",
+    "commentPlaceholder": "YouTube に公開コメントを書く",
+    "post": "YouTube に投稿",
+    "commentPosted": "YouTube にコメントを投稿しました",
+    "commentConnect": "コメントするには YouTube に接続",
+    "noComments": "コメントはまだありません。",
+    "sortTop": "人気順",
+    "sortNew": "新しい順",
+    "replies": "{count, plural, other {# 件の返信}}",
+    "hideReplies": "返信を非表示",
+    "moreFrom": "{channel} の他の動画",
+    "popular": "いま人気",
+    "like": "YouTube で高く評価",
+    "unlike": "YouTube の高評価を取り消す",
+    "likeConnect": "動画を高く評価するには YouTube に接続",
+    "follow": "フォロー",
+    "following": "フォロー中",
+    "subscribe": "YouTube でチャンネル登録",
+    "subscribed": "YouTube で登録済み",
+    "subscribers": "{count, plural, other {チャンネル登録者数 {formatted} 人}}",
+    "notEmbeddable": "所有者の設定により、この動画は YouTube でのみ視聴できます。",
+    "restricted": "この動画はお住まいの地域では視聴できない場合があります。",
+    "reply": "返信"
+  },
+  "channel": {
+    "videos": "動画",
+    "playlists": "再生リスト",
+    "about": "概要",
+    "videoCount": "{count, plural, other {{formatted} 本の動画}}",
+    "joined": "{date} に登録",
+    "noDescription": "このチャンネルにはまだ説明がありません。",
+    "noPlaylists": "このチャンネルには公開の再生リストがありません。"
+  },
+  "explore": {
+    "hint": "トピックを選ぶか、現在のチャートをご覧ください。",
+    "chartHint": "お住まいの地域の YouTube チャート",
+    "weekHint": "過去 7 日間で最も視聴された動画"
+  },
+  "filters": {
+    "title": "フィルタ",
+    "type": "タイプ",
+    "any": "指定なし",
+    "video": "動画",
+    "channel": "チャンネル",
+    "playlist": "再生リスト",
+    "date": "アップロード日",
+    "today": "今日",
+    "week": "今週",
+    "month": "今月",
+    "year": "今年",
+    "duration": "長さ",
+    "short": "4 分未満",
+    "medium": "4～20 分",
+    "long": "20 分以上",
+    "feature": "特徴",
+    "live": "ライブ",
+    "hd": "HD",
+    "captions": "字幕",
+    "sort": "並べ替え",
+    "relevance": "関連度順",
+    "newest": "新しい順",
+    "viewCount": "視聴回数",
+    "rating": "評価",
+    "topic": "トピック",
+    "music": "音楽",
+    "resultsFor": "「{query}」の検索結果",
+    "noResults": "「{query}」の検索結果はありません",
+    "noResultsHint": "別のキーワードを試すか、フィルタを減らしてください。"
+  },
+  "shorts": {
+    "hint": "この 1 週間で最も視聴された 3 分未満の動画",
+    "previous": "前の動画",
+    "next": "次の動画"
+  },
+  "feed": {
+    "all": "すべてのチャンネル",
+    "filter": "チャンネルで絞り込む",
+    "emptyTitle": "フォロー中のチャンネルはまだありません",
+    "emptyBody": "チャンネルをフォローすると、新しい動画がここに表示されます。YouTube に接続して登録チャンネルを使うこともできます。",
+    "local": "この端末でフォロー中",
+    "youtube": "YouTube で登録済み",
+    "latest": "最新の動画",
+    "channels": "チャンネル"
+  },
+  "playlists": {
+    "create": "再生リストを作成",
+    "name": "名前",
+    "description": "説明",
+    "privacy": "公開設定",
+    "private": "非公開",
+    "public": "公開",
+    "unlisted": "限定公開",
+    "where": "保存先",
+    "local": "この端末",
+    "youtube": "YouTube",
+    "localHint": "このブラウザにのみ保存されます。",
+    "emptyTitle": "再生リストはまだありません",
+    "emptyBody": "再生リストを作成して、まとめて見たい動画や聴きたい動画を集めましょう。",
+    "count": "{count, plural, other {# 本の動画}}",
+    "rename": "詳細を編集",
+    "delete": "再生リストを削除",
+    "deleteConfirm": "「{name}」を削除しますか？この操作は元に戻せません。",
+    "playAll": "すべて再生",
+    "created": "「{name}」を作成しました",
+    "updated": "変更を保存しました",
+    "deleted": "「{name}」を削除しました",
+    "added": "「{name}」に追加しました",
+    "removed": "「{name}」から削除しました",
+    "addTo": "再生リストに保存",
+    "emptyList": "この再生リストには動画がありません",
+    "emptyListHint": "動画のオプションを開き、「再生リストに保存」を選んでください。",
+    "notFound": "この再生リストが見つかりません",
+    "connectHint": "YouTube に接続すると、アカウントの再生リストを管理できます。"
+  },
+  "history": {
+    "hint": "Pi YouTube で視聴した動画のみが対象です。YouTube アカウントの履歴は含まれません。",
+    "clear": "視聴履歴を消去",
+    "clearConfirm": "この端末の視聴履歴をすべて消去しますか？",
+    "cleared": "視聴履歴を消去しました",
+    "emptyTitle": "視聴履歴はまだありません",
+    "emptyBody": "視聴した動画がここに表示されます。",
+    "search": "視聴履歴を検索",
+    "continue": "続きを見る"
+  },
+  "library": {
+    "hint": "この端末に保存されます。YouTube はアカウントの「後で見る」リストを他のアプリに提供していません。",
+    "search": "このリストを検索",
+    "sort": "並べ替え",
+    "sortNewest": "追加日（新しい順）",
+    "sortOldest": "追加日（古い順）",
+    "sortTitle": "タイトル（A～Z）",
+    "markWatched": "視聴済みにする",
+    "markUnwatched": "未視聴にする",
+    "watched": "視聴済み",
+    "emptyTitle": "このリストは空です",
+    "emptyBody": "動画のオプションを開いて、ここに保存できます。",
+    "noMatch": "一致する動画はありません"
+  },
+  "music": {
+    "hint": "人気の音楽、最近再生した曲、自分の音楽",
+    "popular": "人気の音楽",
+    "artists": "チャート入りのアーティスト",
+    "recent": "最近再生した曲",
+    "favorites": "お気に入りの曲",
+    "searchPlaceholder": "曲、アーティストを検索",
+    "myAudio": "この端末の音楽",
+    "myAudioHint": "お持ちの音楽ファイルを追加できます。ファイルはこのブラウザ内に保存され、画面をロックしても再生が続きます。",
+    "addFiles": "音楽ファイルを追加",
+    "added": "{count, plural, other {# 曲を追加しました}}",
+    "notAudio": "このブラウザでは再生できないファイルです：{name}",
+    "storageFull": "端末の空き容量が足りないため、ファイルを保存できません。"
+  },
+  "auth": {
+    "welcome": "Pi YouTube へようこそ",
+    "google": "Google で続行",
+    "guest": "ゲストとして続行",
+    "guestNote": "ゲストでも、視聴や検索、この端末へのリストの保存ができます。",
+    "agree": "続行すると、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
+    "notConfigured": "このサーバーでは Google ログインが設定されていません。.env.local に Google の変数と SESSION_SECRET を入力してください。",
+    "errors": {
+      "denied": "Google でのログインをキャンセルしました。",
+      "expired": "ログインの有効期限が切れました。もう一度お試しください。",
+      "failed": "Google でのログインを完了できませんでした。もう一度お試しください。"
+    }
+  },
+  "account": {
+    "title": "接続済みアカウント",
+    "google": "Google アカウント",
+    "youtube": "YouTube アカウント",
+    "notSignedIn": "ログインしていません",
+    "notConnected": "未接続",
+    "signInFirst": "YouTube に接続する前にログインしてください。",
+    "connect": "YouTube に接続",
+    "connectHint": "閲覧のみ：登録チャンネル、再生リスト、高く評価した動画を読み取ります。",
+    "allowManage": "管理を許可",
+    "manageHint": "高評価、コメント、チャンネル登録、再生リストの編集の権限を追加します。",
+    "reconnect": "再接続",
+    "disconnect": "接続を解除",
+    "permissions": "許可済みの権限",
+    "permissionRead": "YouTube データの閲覧",
+    "permissionManage": "YouTube データの管理",
+    "signOut": "ログアウト",
+    "likedEmpty": "YouTube で高く評価した動画はまだありません。",
+    "likedConnect": "YouTube に接続すると、高く評価した動画を表示できます。"
+  },
+  "notices": {
+    "markRead": "すべて消去",
+    "signedIn": "{name} としてログインしました",
+    "youtubeConnected": "YouTube に接続しました",
+    "youtubeDisconnected": "YouTube との接続を解除しました",
+    "permissionExpired": "YouTube へのアクセス権の有効期限が切れました。再接続してください。",
+    "playlistCreated": "再生リスト「{name}」を作成しました",
+    "playbackError": "「{name}」を再生できませんでした"
+  },
+  "legal": {
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "termsBody": {
+      "p1": "Pi YouTube は、YouTube のコンテンツを探し、視聴し、整理するためのアプリです。動画は YouTube の公式プレーヤーで再生され、それぞれの所有者に帰属します。",
+      "p2": "Pi YouTube を使用する場合、YouTube 利用規約も適用されます。",
+      "p3": "動画のダウンロード、音声の抽出、広告のブロック、YouTube の制限の回避に Pi YouTube を使用しないでください。",
+      "p4": "使用する権利を持つ音楽ファイルのみを追加してください。"
+    },
+    "privacyBody": {
+      "p1": "視聴履歴、検索履歴、再生リスト、お気に入り、音楽ファイル、設定はブラウザに保存され、当サービスのサーバーには送信されません。",
+      "p2": "ログインすると、Google の名前、メールアドレス、プロフィール写真がブラウザの暗号化された Cookie に保存されます。データベースには保存しません。",
+      "p3": "YouTube に接続すると、アクセストークンも暗号化された Cookie に保存され、YouTube API Services を通じてお客様がリクエストした操作にのみ使用されます。",
+      "p4": "YouTube との接続は、設定または Google のセキュリティ権限ページからいつでも解除できます。端末上のデータもいつでも削除できます。",
+      "p5": "YouTube プレーヤーは、Google プライバシーポリシーに基づいてデータを収集する場合があります。"
+    },
+    "googlePermissions": "Google のセキュリティ権限ページ"
+  }
+}

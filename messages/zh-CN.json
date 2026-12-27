@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "slogan": "你的视频。你的音乐。你的世界。",
+    "description": "观看视频、聆听音乐，按你的方式整理一切，内容来自 YouTube。"
+  },
+  "nav": {
+    "label": "主导航",
+    "quickLabel": "快捷导航",
+    "home": "首页",
+    "shorts": "Shorts",
+    "explore": "探索",
+    "subscriptions": "订阅",
+    "music": "音乐",
+    "personal": "我的",
+    "history": "观看记录",
+    "playlists": "播放列表",
+    "watchLater": "稍后观看",
+    "liked": "赞过的视频",
+    "favorites": "收藏",
+    "categories": "主题",
+    "gaming": "游戏",
+    "movies": "电影",
+    "news": "新闻",
+    "learning": "学习",
+    "technology": "科技",
+    "sports": "体育",
+    "entertainment": "娱乐",
+    "signIn": "登录"
+  },
+  "header": {
+    "home": "Pi YouTube，返回首页",
+    "skip": "跳到主要内容",
+    "toggleSidebar": "展开或收起菜单",
+    "closeMenu": "关闭菜单",
+    "menuDescription": "Pi YouTube 导航链接",
+    "notifications": "通知",
+    "notificationsEmpty": "暂无通知",
+    "notificationsHint": "账号和播放列表的更新会显示在这里。",
+    "account": "账号",
+    "guest": "访客",
+    "guestHint": "你的数据保存在此设备上。"
+  },
+  "search": {
+    "label": "搜索",
+    "placeholder": "搜索视频、频道、歌曲",
+    "open": "打开搜索",
+    "close": "关闭搜索",
+    "submit": "搜索",
+    "clear": "清除搜索内容",
+    "voice": "语音搜索",
+    "listening": "正在聆听…",
+    "removeEntry": "从记录中移除“{query}”",
+    "emptyTitle": "你想找什么？",
+    "emptyBody": "请在上方搜索框中输入关键词。",
+    "suggestions": "搜索建议"
+  },
+  "home": {
+    "popular": "YouTube 热门",
+    "popularHint": "来自你所在地区的音乐、电影和游戏排行榜"
+  },
+  "video": {
+    "views": "{count, plural, other {{formatted}次观看}}"
+  },
+  "setup": {
+    "title": "连接 YouTube 即可开始",
+    "body": "Pi YouTube 通过官方 YouTube Data API 获取视频，需要你自己的 API 密钥。密钥只保存在服务器上，不会发送到浏览器。",
+    "action": "打开 Google Cloud Console",
+    "step1": "在 Google Cloud Console 中启用 YouTube Data API v3，然后创建 API 密钥。",
+    "step2": "将 <code>.env.example</code> 复制为 <code>.env.local</code>，并把密钥填入 <code>YOUTUBE_API_KEY</code>。",
+    "step3": "重启服务器，然后重新加载此页面。"
+  },
+  "state": {
+    "retry": "重试",
+    "backHome": "返回首页",
+    "notFoundTitle": "找不到此页面",
+    "notFoundBody": "链接可能有误，或页面已移动。",
+    "errors": {
+      "invalidKey": {
+        "title": "API 密钥无效",
+        "body": "YouTube 拒绝了当前密钥。请检查 YOUTUBE_API_KEY，然后重启服务器。"
+      },
+      "quotaExceeded": {
+        "title": "今天的 YouTube 配额已用完",
+        "body": "配额在太平洋时间午夜重置，请稍后再来。"
+      },
+      "forbidden": {
+        "title": "YouTube 不允许此请求",
+        "body": "请确认已启用 YouTube Data API v3，且密钥限制设置正确。"
+      },
+      "notFound": {
+        "title": "这里没有视频",
+        "body": "YouTube 未返回该地区的内容。"
+      },
+      "network": {
+        "title": "无法连接 YouTube",
+        "body": "请检查网络连接，然后重试。"
+      },
+      "unexpected": {
+        "title": "无法加载内容",
+        "body": "发生意外错误，请过几分钟再试。"
+      },
+      "signInRequired": {
+        "title": "你需要登录",
+        "body": "请使用 Google 账号登录以使用此功能。"
+      },
+      "youtubeNotConnected": {
+        "title": "尚未连接 YouTube",
+        "body": "请在“设置”中连接你的 YouTube 账号以使用此功能。"
+      },
+      "insufficientScope": {
+        "title": "需要更多权限",
+        "body": "请在“设置”中允许 Pi YouTube 管理 YouTube。"
+      },
+      "authExpired": {
+        "title": "YouTube 连接已过期",
+        "body": "请在“设置”中重新连接你的账号。"
+      },
+      "commentsDisabled": {
+        "title": "评论已关闭",
+        "body": "视频所有者关闭了此视频的评论功能。"
+      },
+      "invalidRequest": {
+        "title": "请求无效",
+        "body": "请重新加载页面，然后重试。"
+      },
+      "configurationRequired": {
+        "title": "连接 YouTube 即可开始",
+        "body": "Pi YouTube 通过官方 YouTube Data API 获取视频，需要你自己的 API 密钥。密钥只保存在服务器上，不会发送到浏览器。"
+      }
+    },
+    "openSettings": "打开设置"
+  },
+  "settings": {
+    "title": "设置",
+    "appearance": "外观",
+    "theme": "主题",
+    "themeHint": "“跟随系统”会随设备切换浅色和深色。",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
+    },
+    "language": "语言",
+    "privacy": "隐私",
+    "privacyHint": "这些数据只存在于你的设备上。",
+    "searchHistory": "搜索记录",
+    "searchHistoryCount": "{count, plural, =0 {没有已保存的搜索} other {已保存 # 条搜索}}",
+    "clearSearchHistory": "清除搜索记录",
+    "searchHistoryCleared": "搜索记录已清除",
+    "about": "关于",
+    "version": "版本 {version}",
+    "aboutBody": "Pi YouTube 使用 YouTube API Services，并非 YouTube 或 Google 的产品。使用 Pi YouTube 即表示你同意 YouTube 服务条款。",
+    "youtubeTerms": "YouTube 服务条款",
+    "googlePrivacy": "Google 隐私权政策",
+    "accent": "强调色",
+    "accents": {
+      "green": "绿色",
+      "teal": "青色",
+      "violet": "紫色"
+    },
+    "density": "视频密度",
+    "densities": {
+      "comfortable": "宽松",
+      "compact": "紧凑"
+    },
+    "playback": "播放",
+    "autoplay": "打开视频时自动播放",
+    "autoplayHint": "浏览器可能仍会要求你点按播放。",
+    "autoNext": "自动播放队列中的下一个视频",
+    "miniPlayer": "迷你播放器",
+    "miniPlayerHint": "离开观看页面后，在角落继续观看。",
+    "resume": "从上次停止的位置继续播放",
+    "speed": "默认播放速度",
+    "background": "后台播放和画中画",
+    "backgroundBody": "YouTube 不允许其他应用在后台播放视频。你设备上的音乐可以在后台播放。",
+    "pipSupported": "此浏览器支持画中画。请使用浏览器在视频上提供的按钮。",
+    "pipUnsupported": "此浏览器不支持画中画。",
+    "mediaSupported": "你可以在锁定屏幕上控制设备中的音乐。",
+    "mediaUnsupported": "此浏览器不支持锁定屏幕控件。",
+    "watchHistory": "观看记录",
+    "watchHistoryCount": "{count, plural, =0 {没有视频} other {# 个视频}}",
+    "localData": "此设备上的数据",
+    "localDataHint": "观看记录、播放列表、已保存的内容、关注的频道、音乐文件和设置。",
+    "clearAll": "删除所有数据",
+    "clearAllConfirm": "要删除此设备上的所有 Pi YouTube 数据吗？此操作无法撤消。"
+  },
+  "common": {
+    "comingSoon": "即将推出",
+    "loadMore": "加载更多",
+    "loading": "正在加载…",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "create": "创建",
+    "close": "关闭",
+    "edit": "编辑",
+    "more": "“{title}”的选项",
+    "seeAll": "查看全部"
+  },
+  "actions": {
+    "watchLaterAdd": "保存到稍后观看",
+    "watchLaterRemove": "从稍后观看中移除",
+    "favoriteAdd": "添加到收藏",
+    "favoriteRemove": "从收藏中移除",
+    "saveToPlaylist": "保存到播放列表",
+    "playNext": "下一个播放",
+    "addToQueue": "添加到队列",
+    "share": "分享",
+    "hide": "隐藏此视频",
+    "remove": "从列表中移除",
+    "openOnYouTube": "在 YouTube 上打开",
+    "savedWatchLater": "已保存到稍后观看",
+    "removedWatchLater": "已从稍后观看中移除",
+    "savedFavorite": "已添加到收藏",
+    "removedFavorite": "已从收藏中移除",
+    "queued": "已添加到队列",
+    "linkCopied": "链接已复制",
+    "hidden": "视频已隐藏"
+  },
+  "player": {
+    "title": "播放器",
+    "listen": "深色屏幕",
+    "listenExit": "退出深色屏幕",
+    "listenEmpty": "还没有可听的内容",
+    "play": "播放",
+    "pause": "暂停",
+    "next": "下一个",
+    "previous": "上一个",
+    "seek": "播放进度",
+    "volume": "音量",
+    "mute": "静音",
+    "unmute": "取消静音",
+    "shuffle": "随机播放",
+    "repeatOff": "循环播放：关闭",
+    "repeatAll": "循环播放：全部",
+    "repeatOne": "循环播放：单个",
+    "queue": "队列",
+    "restore": "打开观看页面",
+    "close": "关闭播放器",
+    "untitled": "YouTube 视频",
+    "errors": {
+      "unavailable": "此视频已不存在或为私享视频。",
+      "embed": "视频所有者不允许在 YouTube 以外播放此视频。",
+      "generic": "无法播放此视频。请重试，或在 YouTube 上打开。"
+    }
+  },
+  "queue": {
+    "title": "队列",
+    "empty": "队列为空",
+    "emptyHint": "在视频上选择“添加到队列”，即可连续播放。",
+    "clear": "清空队列",
+    "remove": "从队列中移除“{title}”",
+    "moveUp": "上移“{title}”",
+    "moveDown": "下移“{title}”",
+    "drag": "拖动以调整顺序"
+  },
+  "watch": {
+    "description": "说明",
+    "showMore": "展开",
+    "showLess": "收起",
+    "comments": "评论",
+    "commentPlaceholder": "在 YouTube 上发表公开评论",
+    "post": "发布到 YouTube",
+    "commentPosted": "评论已发布到 YouTube",
+    "commentConnect": "连接 YouTube 后即可评论",
+    "noComments": "暂无评论。",
+    "sortTop": "热门",
+    "sortNew": "最新",
+    "replies": "{count, plural, other {# 条回复}}",
+    "hideReplies": "隐藏回复",
+    "moreFrom": "{channel} 的更多视频",
+    "popular": "当前热门",
+    "like": "在 YouTube 上点赞",
+    "unlike": "取消 YouTube 点赞",
+    "likeConnect": "连接 YouTube 后即可为视频点赞",
+    "follow": "关注",
+    "following": "已关注",
+    "subscribe": "在 YouTube 上订阅",
+    "subscribed": "已在 YouTube 上订阅",
+    "subscribers": "{count, plural, other {{formatted} 位订阅者}}",
+    "notEmbeddable": "视频所有者只允许在 YouTube 上观看此视频。",
+    "restricted": "此视频在你所在的地区可能无法观看。",
+    "reply": "回复"
+  },
+  "channel": {
+    "videos": "视频",
+    "playlists": "播放列表",
+    "about": "简介",
+    "videoCount": "{count, plural, other {{formatted} 个视频}}",
+    "joined": "{date} 加入",
+    "noDescription": "此频道尚未添加简介。",
+    "noPlaylists": "此频道没有公开的播放列表。"
+  },
+  "explore": {
+    "hint": "选择一个主题，或浏览当前排行榜。",
+    "chartHint": "你所在地区的 YouTube 排行榜",
+    "weekHint": "过去 7 天观看次数最多"
+  },
+  "filters": {
+    "title": "筛选器",
+    "type": "类型",
+    "any": "不限",
+    "video": "视频",
+    "channel": "频道",
+    "playlist": "播放列表",
+    "date": "上传日期",
+    "today": "今天",
+    "week": "本周",
+    "month": "本月",
+    "year": "今年",
+    "duration": "时长",
+    "short": "4 分钟以下",
+    "medium": "4 到 20 分钟",
+    "long": "20 分钟以上",
+    "feature": "功能",
+    "live": "直播",
+    "hd": "高清",
+    "captions": "字幕",
+    "sort": "排序方式",
+    "relevance": "相关程度",
+    "newest": "最新",
+    "viewCount": "观看次数",
+    "rating": "评分",
+    "topic": "主题",
+    "music": "音乐",
+    "resultsFor": "“{query}”的搜索结果",
+    "noResults": "没有找到“{query}”的相关结果",
+    "noResultsHint": "请尝试其他关键词，或移除部分筛选条件。"
+  },
+  "shorts": {
+    "hint": "3 分钟以内、过去一周观看次数最多的视频",
+    "previous": "上一个视频",
+    "next": "下一个视频"
+  },
+  "feed": {
+    "all": "所有频道",
+    "filter": "按频道筛选",
+    "emptyTitle": "你还没有关注任何频道",
+    "emptyBody": "关注频道后，它的新视频会显示在这里；你也可以连接 YouTube，使用已有的订阅。",
+    "local": "在此设备上关注",
+    "youtube": "在 YouTube 上订阅",
+    "latest": "最新视频",
+    "channels": "频道"
+  },
+  "playlists": {
+    "create": "创建播放列表",
+    "name": "名称",
+    "description": "说明",
+    "privacy": "公开范围",
+    "private": "私享",
+    "public": "公开",
+    "unlisted": "不公开列出",
+    "where": "保存到",
+    "local": "此设备",
+    "youtube": "YouTube",
+    "localHint": "仅保存在此浏览器中。",
+    "emptyTitle": "还没有播放列表",
+    "emptyBody": "创建一个播放列表，把想一起观看或聆听的视频放在一起。",
+    "count": "{count, plural, other {# 个视频}}",
+    "rename": "修改信息",
+    "delete": "删除播放列表",
+    "deleteConfirm": "要删除“{name}”吗？此操作无法撤消。",
+    "playAll": "全部播放",
+    "created": "已创建“{name}”",
+    "updated": "更改已保存",
+    "deleted": "已删除“{name}”",
+    "added": "已添加到“{name}”",
+    "removed": "已从“{name}”中移除",
+    "addTo": "保存到播放列表",
+    "emptyList": "此播放列表中没有视频",
+    "emptyListHint": "打开视频的选项，然后选择“保存到播放列表”。",
+    "notFound": "找不到此播放列表",
+    "connectHint": "连接 YouTube 即可管理你账号中的播放列表。"
+  },
+  "history": {
+    "hint": "这里只包含你在 Pi YouTube 上观看的内容，不包含 YouTube 账号的观看记录。",
+    "clear": "清除观看记录",
+    "clearConfirm": "要清除此设备上的所有观看记录吗？",
+    "cleared": "观看记录已清除",
+    "emptyTitle": "暂无观看记录",
+    "emptyBody": "你观看过的视频会显示在这里。",
+    "search": "搜索观看记录",
+    "continue": "继续观看"
+  },
+  "library": {
+    "hint": "保存在此设备上。YouTube 不会向其他应用提供你账号中的稍后观看列表。",
+    "search": "在此列表中搜索",
+    "sort": "排序方式",
+    "sortNewest": "最近添加",
+    "sortOldest": "最早添加",
+    "sortTitle": "标题 A 到 Z",
+    "markWatched": "标记为已观看",
+    "markUnwatched": "标记为未观看",
+    "watched": "已观看",
+    "emptyTitle": "此列表为空",
+    "emptyBody": "打开视频的选项，即可将其保存到这里。",
+    "noMatch": "没有匹配的视频"
+  },
+  "music": {
+    "hint": "热门音乐、你最近播放的内容，以及你自己的音乐",
+    "popular": "热门音乐",
+    "artists": "排行榜上的音乐人",
+    "recent": "最近播放",
+    "favorites": "收藏的歌曲",
+    "searchPlaceholder": "搜索歌曲、音乐人",
+    "myAudio": "此设备上的音乐",
+    "myAudioHint": "添加你拥有的音乐文件。文件只保存在此浏览器中，锁屏后也能继续播放。",
+    "addFiles": "添加音乐文件",
+    "added": "{count, plural, other {已添加 # 首歌曲}}",
+    "notAudio": "此浏览器无法播放该文件：{name}",
+    "storageFull": "此设备空间不足，无法保存该文件。"
+  },
+  "auth": {
+    "welcome": "欢迎使用 Pi YouTube",
+    "google": "使用 Google 账号继续",
+    "guest": "以访客身份继续",
+    "guestNote": "访客也可以观看、搜索，并在此设备上保存列表。",
+    "agree": "继续即表示你同意<terms>条款</terms>和<privacy>隐私权政策</privacy>。",
+    "notConfigured": "此服务器尚未设置 Google 登录。请在 .env.local 中填写 Google 变量和 SESSION_SECRET。",
+    "errors": {
+      "denied": "你已取消使用 Google 账号登录。",
+      "expired": "本次登录已过期，请重试。",
+      "failed": "Google 未能完成登录，请重试。"
+    }
+  },
+  "account": {
+    "title": "已关联的账号",
+    "google": "Google 账号",
+    "youtube": "YouTube 账号",
+    "notSignedIn": "未登录",
+    "notConnected": "未连接",
+    "signInFirst": "请先登录，再连接 YouTube。",
+    "connect": "连接 YouTube",
+    "connectHint": "仅查看：读取你的订阅、播放列表和赞过的视频。",
+    "allowManage": "允许管理",
+    "manageHint": "增加点赞、评论、订阅和编辑播放列表的权限。",
+    "reconnect": "重新连接",
+    "disconnect": "断开连接",
+    "permissions": "已授予的权限",
+    "permissionRead": "查看 YouTube 数据",
+    "permissionManage": "管理 YouTube 数据",
+    "signOut": "退出登录",
+    "likedEmpty": "你还没有在 YouTube 上赞过任何视频。",
+    "likedConnect": "连接 YouTube 即可查看你赞过的视频。"
+  },
+  "notices": {
+    "markRead": "全部清除",
+    "signedIn": "已登录为 {name}",
+    "youtubeConnected": "已连接 YouTube",
+    "youtubeDisconnected": "已断开与 YouTube 的连接",
+    "permissionExpired": "YouTube 访问权限已过期，请重新连接。",
+    "playlistCreated": "已创建播放列表“{name}”",
+    "playbackError": "无法播放“{name}”"
+  },
+  "legal": {
+    "terms": "使用条款",
+    "privacy": "隐私权政策",
+    "termsBody": {
+      "p1": "Pi YouTube 帮助你查找、观看和整理 YouTube 上的内容。视频通过 YouTube 官方播放器播放，归其所有者所有。",
+      "p2": "使用 Pi YouTube 时，你也须遵守 YouTube 服务条款。",
+      "p3": "请勿使用 Pi YouTube 下载视频、提取音频、屏蔽广告或绕过 YouTube 的限制。",
+      "p4": "请只添加你有权使用的音乐文件。"
+    },
+    "privacyBody": {
+      "p1": "你的观看记录、搜索记录、播放列表、收藏、音乐文件和设置都保存在你的浏览器中，不会发送到我们的服务器。",
+      "p2": "登录后，你的 Google 姓名、电子邮件地址和头像会保存在浏览器的加密 Cookie 中。我们不会将其存入数据库。",
+      "p3": "连接 YouTube 后，访问令牌同样保存在加密 Cookie 中，且仅用于你通过 YouTube API Services 请求的操作。",
+      "p4": "你可以随时在“设置”或 Google 的安全权限页面中断开与 YouTube 的连接，并删除设备上的数据。",
+      "p5": "YouTube 播放器可能会根据 Google 隐私权政策收集数据。"
+    },
+    "googlePermissions": "Google 安全权限页面"
+  }
+}

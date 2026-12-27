@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "slogan": "Deine Videos. Deine Musik. Deine Welt.",
+    "description": "Videos ansehen, Musik hören und alles nach deinen Vorstellungen ordnen, mit Inhalten von YouTube."
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "quickLabel": "Schnellnavigation",
+    "home": "Start",
+    "shorts": "Shorts",
+    "explore": "Entdecken",
+    "subscriptions": "Abos",
+    "music": "Musik",
+    "personal": "Deine Inhalte",
+    "history": "Verlauf",
+    "playlists": "Playlists",
+    "watchLater": "Später ansehen",
+    "liked": "Videos, die ich mag",
+    "favorites": "Favoriten",
+    "categories": "Themen",
+    "gaming": "Gaming",
+    "movies": "Filme",
+    "news": "Nachrichten",
+    "learning": "Lernen",
+    "technology": "Technik",
+    "sports": "Sport",
+    "entertainment": "Unterhaltung",
+    "signIn": "Anmelden"
+  },
+  "header": {
+    "home": "Pi YouTube, zur Startseite",
+    "skip": "Zum Hauptinhalt springen",
+    "toggleSidebar": "Menü öffnen oder einklappen",
+    "closeMenu": "Menü schließen",
+    "menuDescription": "Navigationslinks von Pi YouTube",
+    "notifications": "Benachrichtigungen",
+    "notificationsEmpty": "Noch keine Benachrichtigungen",
+    "notificationsHint": "Neuigkeiten zu deinem Konto und deinen Playlists erscheinen hier.",
+    "account": "Konto",
+    "guest": "Gast",
+    "guestHint": "Deine Daten werden auf diesem Gerät gespeichert."
+  },
+  "search": {
+    "label": "Suche",
+    "placeholder": "Videos, Kanäle, Songs suchen",
+    "open": "Suche öffnen",
+    "close": "Suche schließen",
+    "submit": "Suchen",
+    "clear": "Suchtext löschen",
+    "voice": "Sprachsuche",
+    "listening": "Ich höre zu …",
+    "removeEntry": "„{query}“ aus dem Verlauf entfernen",
+    "emptyTitle": "Wonach suchst du?",
+    "emptyBody": "Gib oben im Suchfeld ein Stichwort ein.",
+    "suggestions": "Suchvorschläge"
+  },
+  "home": {
+    "popular": "Beliebt auf YouTube",
+    "popularHint": "Aus den Musik-, Film- und Gaming-Charts deiner Region"
+  },
+  "video": {
+    "views": "{count, plural, one {{formatted} Aufruf} other {{formatted} Aufrufe}}"
+  },
+  "setup": {
+    "title": "Verbinde YouTube, um loszulegen",
+    "body": "Pi YouTube lädt Videos über die offizielle YouTube Data API und braucht dafür deinen eigenen API-Schlüssel. Der Schlüssel bleibt auf dem Server und wird nie an den Browser gesendet.",
+    "action": "Google Cloud Console öffnen",
+    "step1": "Aktiviere YouTube Data API v3 in der Google Cloud Console und erstelle einen API-Schlüssel.",
+    "step2": "Kopiere <code>.env.example</code> nach <code>.env.local</code> und trage den Schlüssel bei <code>YOUTUBE_API_KEY</code> ein.",
+    "step3": "Starte den Server neu und lade diese Seite neu."
+  },
+  "state": {
+    "retry": "Erneut versuchen",
+    "backHome": "Zur Startseite",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Der Link ist möglicherweise falsch oder die Seite wurde verschoben.",
+    "errors": {
+      "invalidKey": {
+        "title": "Der API-Schlüssel ist ungültig",
+        "body": "YouTube hat den aktuellen Schlüssel abgelehnt. Prüfe YOUTUBE_API_KEY und starte den Server neu."
+      },
+      "quotaExceeded": {
+        "title": "Das heutige YouTube-Kontingent ist aufgebraucht",
+        "body": "Das Kontingent wird um Mitternacht pazifischer Zeit zurückgesetzt. Schau später wieder vorbei."
+      },
+      "forbidden": {
+        "title": "YouTube hat diese Anfrage nicht zugelassen",
+        "body": "Prüfe, ob YouTube Data API v3 aktiviert ist und die Einschränkungen des Schlüssels stimmen."
+      },
+      "notFound": {
+        "title": "Keine Videos vorhanden",
+        "body": "YouTube hat für diese Region nichts zurückgegeben."
+      },
+      "network": {
+        "title": "YouTube ist nicht erreichbar",
+        "body": "Prüfe deine Verbindung und versuche es erneut."
+      },
+      "unexpected": {
+        "title": "Inhalt konnte nicht geladen werden",
+        "body": "Ein unerwarteter Fehler ist aufgetreten. Versuche es in ein paar Minuten erneut."
+      },
+      "signInRequired": {
+        "title": "Du musst dich anmelden",
+        "body": "Melde dich mit Google an, um diese Funktion zu nutzen."
+      },
+      "youtubeNotConnected": {
+        "title": "YouTube ist nicht verbunden",
+        "body": "Verbinde dein YouTube-Konto in den Einstellungen, um diese Funktion zu nutzen."
+      },
+      "insufficientScope": {
+        "title": "Weitere Berechtigung erforderlich",
+        "body": "Erlaube Pi YouTube in den Einstellungen, YouTube zu verwalten."
+      },
+      "authExpired": {
+        "title": "Deine YouTube-Verbindung ist abgelaufen",
+        "body": "Verbinde dein Konto in den Einstellungen neu."
+      },
+      "commentsDisabled": {
+        "title": "Kommentare sind deaktiviert",
+        "body": "Der Eigentümer hat die Kommentare für dieses Video deaktiviert."
+      },
+      "invalidRequest": {
+        "title": "Diese Anfrage ist ungültig",
+        "body": "Lade die Seite neu und versuche es erneut."
+      },
+      "configurationRequired": {
+        "title": "Verbinde YouTube, um loszulegen",
+        "body": "Pi YouTube lädt Videos über die offizielle YouTube Data API und braucht dafür deinen eigenen API-Schlüssel. Der Schlüssel bleibt auf dem Server und wird nie an den Browser gesendet."
+      }
+    },
+    "openSettings": "Einstellungen öffnen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "theme": "Design",
+    "themeHint": "„System“ wechselt zusammen mit deinem Gerät zwischen Hell und Dunkel.",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "language": "Sprache",
+    "privacy": "Datenschutz",
+    "privacyHint": "Diese Daten liegen nur auf deinem Gerät.",
+    "searchHistory": "Suchverlauf",
+    "searchHistoryCount": "{count, plural, =0 {Keine gespeicherten Suchanfragen} one {# gespeicherte Suchanfrage} other {# gespeicherte Suchanfragen}}",
+    "clearSearchHistory": "Suchverlauf löschen",
+    "searchHistoryCleared": "Suchverlauf gelöscht",
+    "about": "Über",
+    "version": "Version {version}",
+    "aboutBody": "Pi YouTube verwendet YouTube API Services und ist kein Produkt von YouTube oder Google. Mit der Nutzung von Pi YouTube stimmst du den Nutzungsbedingungen von YouTube zu.",
+    "youtubeTerms": "Nutzungsbedingungen von YouTube",
+    "googlePrivacy": "Datenschutzerklärung von Google",
+    "accent": "Akzentfarbe",
+    "accents": {
+      "green": "Grün",
+      "teal": "Petrol",
+      "violet": "Violett"
+    },
+    "density": "Videodichte",
+    "densities": {
+      "comfortable": "Großzügig",
+      "compact": "Kompakt"
+    },
+    "playback": "Wiedergabe",
+    "autoplay": "Beim Öffnen eines Videos abspielen",
+    "autoplayHint": "Dein Browser verlangt eventuell trotzdem, dass du auf „Abspielen“ drückst.",
+    "autoNext": "Mit dem nächsten Video in der Warteschlange fortfahren",
+    "miniPlayer": "Miniplayer",
+    "miniPlayerHint": "Schau in der Ecke weiter, wenn du die Wiedergabeseite verlässt.",
+    "resume": "An der letzten Stelle fortsetzen",
+    "speed": "Standardgeschwindigkeit",
+    "background": "Hintergrundwiedergabe und Bild-in-Bild",
+    "backgroundBody": "YouTube erlaubt anderen Apps nicht, Videos im Hintergrund abzuspielen. Musik auf deinem Gerät kann im Hintergrund laufen.",
+    "pipSupported": "Dieser Browser unterstützt Bild-in-Bild. Nutze dafür die Schaltfläche des Browsers auf dem Video.",
+    "pipUnsupported": "Dieser Browser unterstützt Bild-in-Bild nicht.",
+    "mediaSupported": "Du kannst Musik auf deinem Gerät über den Sperrbildschirm steuern.",
+    "mediaUnsupported": "Dieser Browser unterstützt keine Steuerung über den Sperrbildschirm.",
+    "watchHistory": "Wiedergabeverlauf",
+    "watchHistoryCount": "{count, plural, =0 {Keine Videos} one {# Video} other {# Videos}}",
+    "localData": "Daten auf diesem Gerät",
+    "localDataHint": "Verlauf, Playlists, gespeicherte Inhalte, gefolgte Kanäle, Musikdateien und Einstellungen.",
+    "clearAll": "Alle Daten löschen",
+    "clearAllConfirm": "Alle Pi YouTube-Daten auf diesem Gerät löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "common": {
+    "comingSoon": "Demnächst",
+    "loadMore": "Mehr laden",
+    "loading": "Wird geladen …",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "create": "Erstellen",
+    "close": "Schließen",
+    "edit": "Bearbeiten",
+    "more": "Optionen für {title}",
+    "seeAll": "Alle ansehen"
+  },
+  "actions": {
+    "watchLaterAdd": "Zu „Später ansehen“ hinzufügen",
+    "watchLaterRemove": "Aus „Später ansehen“ entfernen",
+    "favoriteAdd": "Zu Favoriten hinzufügen",
+    "favoriteRemove": "Aus Favoriten entfernen",
+    "saveToPlaylist": "Zu Playlist hinzufügen",
+    "playNext": "Als Nächstes abspielen",
+    "addToQueue": "Zur Warteschlange hinzufügen",
+    "share": "Teilen",
+    "hide": "Dieses Video ausblenden",
+    "remove": "Aus der Liste entfernen",
+    "openOnYouTube": "Auf YouTube öffnen",
+    "savedWatchLater": "Zu „Später ansehen“ hinzugefügt",
+    "removedWatchLater": "Aus „Später ansehen“ entfernt",
+    "savedFavorite": "Zu Favoriten hinzugefügt",
+    "removedFavorite": "Aus Favoriten entfernt",
+    "queued": "Zur Warteschlange hinzugefügt",
+    "linkCopied": "Link kopiert",
+    "hidden": "Video ausgeblendet"
+  },
+  "player": {
+    "title": "Player",
+    "listen": "Dunkler Bildschirm",
+    "listenExit": "Dunklen Bildschirm verlassen",
+    "listenEmpty": "Noch nichts zum Anhören",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "next": "Weiter",
+    "previous": "Zurück",
+    "seek": "Wiedergabeposition",
+    "volume": "Lautstärke",
+    "mute": "Stummschalten",
+    "unmute": "Ton einschalten",
+    "shuffle": "Zufallswiedergabe",
+    "repeatOff": "Wiederholen: aus",
+    "repeatAll": "Wiederholen: alle",
+    "repeatOne": "Wiederholen: ein Titel",
+    "queue": "Warteschlange",
+    "restore": "Wiedergabeseite öffnen",
+    "close": "Player schließen",
+    "untitled": "YouTube-Video",
+    "errors": {
+      "unavailable": "Dieses Video ist nicht mehr vorhanden oder privat.",
+      "embed": "Der Eigentümer erlaubt die Wiedergabe dieses Videos außerhalb von YouTube nicht.",
+      "generic": "Dieses Video kann nicht abgespielt werden. Versuche es erneut oder öffne es auf YouTube."
+    }
+  },
+  "queue": {
+    "title": "Warteschlange",
+    "empty": "Deine Warteschlange ist leer",
+    "emptyHint": "Wähle bei einem Video „Zur Warteschlange hinzufügen“, damit es ohne Pause weitergeht.",
+    "clear": "Warteschlange leeren",
+    "remove": "„{title}“ aus der Warteschlange entfernen",
+    "moveUp": "„{title}“ nach oben verschieben",
+    "moveDown": "„{title}“ nach unten verschieben",
+    "drag": "Zum Sortieren ziehen"
+  },
+  "watch": {
+    "description": "Beschreibung",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "comments": "Kommentare",
+    "commentPlaceholder": "Öffentlichen Kommentar auf YouTube schreiben",
+    "post": "Auf YouTube posten",
+    "commentPosted": "Kommentar auf YouTube gepostet",
+    "commentConnect": "Verbinde YouTube, um zu kommentieren",
+    "noComments": "Noch keine Kommentare.",
+    "sortTop": "Top",
+    "sortNew": "Neueste",
+    "replies": "{count, plural, one {# Antwort} other {# Antworten}}",
+    "hideReplies": "Antworten ausblenden",
+    "moreFrom": "Mehr von {channel}",
+    "popular": "Gerade beliebt",
+    "like": "Auf YouTube liken",
+    "unlike": "Like auf YouTube entfernen",
+    "likeConnect": "Verbinde YouTube, um Videos zu liken",
+    "follow": "Folgen",
+    "following": "Gefolgt",
+    "subscribe": "Auf YouTube abonnieren",
+    "subscribed": "Auf YouTube abonniert",
+    "subscribers": "{count, plural, one {{formatted} Abonnent} other {{formatted} Abonnenten}}",
+    "notEmbeddable": "Der Eigentümer erlaubt die Wiedergabe dieses Videos nur auf YouTube.",
+    "restricted": "Dieses Video ist in deiner Region möglicherweise nicht verfügbar.",
+    "reply": "Antworten"
+  },
+  "channel": {
+    "videos": "Videos",
+    "playlists": "Playlists",
+    "about": "Kanalinfo",
+    "videoCount": "{count, plural, one {{formatted} Video} other {{formatted} Videos}}",
+    "joined": "Beigetreten: {date}",
+    "noDescription": "Dieser Kanal hat keine Beschreibung hinzugefügt.",
+    "noPlaylists": "Dieser Kanal hat keine öffentlichen Playlists."
+  },
+  "explore": {
+    "hint": "Wähle ein Thema oder stöbere in den aktuellen Charts.",
+    "chartHint": "Die YouTube-Charts deiner Region",
+    "weekHint": "Meistgesehen in den letzten 7 Tagen"
+  },
+  "filters": {
+    "title": "Filter",
+    "type": "Typ",
+    "any": "Alle",
+    "video": "Videos",
+    "channel": "Kanäle",
+    "playlist": "Playlists",
+    "date": "Uploaddatum",
+    "today": "Heute",
+    "week": "Diese Woche",
+    "month": "Dieser Monat",
+    "year": "Dieses Jahr",
+    "duration": "Dauer",
+    "short": "Unter 4 Minuten",
+    "medium": "4 bis 20 Minuten",
+    "long": "Über 20 Minuten",
+    "feature": "Eigenschaften",
+    "live": "Live",
+    "hd": "HD",
+    "captions": "Untertitel",
+    "sort": "Sortieren nach",
+    "relevance": "Relevanz",
+    "newest": "Neueste",
+    "viewCount": "Aufrufe",
+    "rating": "Bewertung",
+    "topic": "Thema",
+    "music": "Musik",
+    "resultsFor": "Ergebnisse für „{query}“",
+    "noResults": "Keine Ergebnisse für „{query}“",
+    "noResultsHint": "Versuche ein anderes Stichwort oder entferne einige Filter."
+  },
+  "shorts": {
+    "hint": "Videos unter 3 Minuten, meistgesehen in der letzten Woche",
+    "previous": "Vorheriges Video",
+    "next": "Nächstes Video"
+  },
+  "feed": {
+    "all": "Alle Kanäle",
+    "filter": "Nach Kanal filtern",
+    "emptyTitle": "Du folgst noch keinen Kanälen",
+    "emptyBody": "Folge einem Kanal, um seine neuen Videos hier zu sehen, oder verbinde YouTube, um deine Abos zu nutzen.",
+    "local": "Auf diesem Gerät gefolgt",
+    "youtube": "Auf YouTube abonniert",
+    "latest": "Neueste Videos",
+    "channels": "Kanäle"
+  },
+  "playlists": {
+    "create": "Playlist erstellen",
+    "name": "Name",
+    "description": "Beschreibung",
+    "privacy": "Sichtbarkeit",
+    "private": "Privat",
+    "public": "Öffentlich",
+    "unlisted": "Nicht gelistet",
+    "where": "Speicherort",
+    "local": "Auf diesem Gerät",
+    "youtube": "Auf YouTube",
+    "localHint": "Nur in diesem Browser.",
+    "emptyTitle": "Noch keine Playlists",
+    "emptyBody": "Erstelle eine, um Videos zu sammeln, die du zusammen ansehen oder anhören möchtest.",
+    "count": "{count, plural, one {# Video} other {# Videos}}",
+    "rename": "Details bearbeiten",
+    "delete": "Playlist löschen",
+    "deleteConfirm": "„{name}“ löschen? Das lässt sich nicht rückgängig machen.",
+    "playAll": "Alle abspielen",
+    "created": "„{name}“ erstellt",
+    "updated": "Änderungen gespeichert",
+    "deleted": "„{name}“ gelöscht",
+    "added": "Zu „{name}“ hinzugefügt",
+    "removed": "Aus „{name}“ entfernt",
+    "addTo": "Zu Playlist hinzufügen",
+    "emptyList": "Diese Playlist enthält keine Videos",
+    "emptyListHint": "Öffne die Optionen eines Videos und wähle „Zu Playlist hinzufügen“.",
+    "notFound": "Diese Playlist wurde nicht gefunden",
+    "connectHint": "Verbinde YouTube, um die Playlists deines Kontos zu verwalten."
+  },
+  "history": {
+    "hint": "Hier erscheint nur, was du auf Pi YouTube ansiehst, nicht der Verlauf deines YouTube-Kontos.",
+    "clear": "Wiedergabeverlauf löschen",
+    "clearConfirm": "Gesamten Wiedergabeverlauf auf diesem Gerät löschen?",
+    "cleared": "Wiedergabeverlauf gelöscht",
+    "emptyTitle": "Dein Verlauf ist noch leer",
+    "emptyBody": "Videos, die du ansiehst, erscheinen hier.",
+    "search": "Verlauf durchsuchen",
+    "continue": "Weiterschauen"
+  },
+  "library": {
+    "hint": "Auf diesem Gerät gespeichert. YouTube gibt die Liste „Später ansehen“ deines Kontos nicht an andere Apps weiter.",
+    "search": "Liste durchsuchen",
+    "sort": "Sortieren nach",
+    "sortNewest": "Zuletzt hinzugefügt",
+    "sortOldest": "Zuerst hinzugefügt",
+    "sortTitle": "Titel A bis Z",
+    "markWatched": "Als angesehen markieren",
+    "markUnwatched": "Als nicht angesehen markieren",
+    "watched": "Angesehen",
+    "emptyTitle": "Diese Liste ist leer",
+    "emptyBody": "Öffne die Optionen eines Videos, um es hier zu speichern.",
+    "noMatch": "Keine passenden Videos"
+  },
+  "music": {
+    "hint": "Beliebte Musik, zuletzt Gehörtes und deine eigene Musik",
+    "popular": "Beliebte Musik",
+    "artists": "Künstler in den Charts",
+    "recent": "Zuletzt gehört",
+    "favorites": "Lieblingstitel",
+    "searchPlaceholder": "Songs, Künstler suchen",
+    "myAudio": "Musik auf diesem Gerät",
+    "myAudioHint": "Füge eigene Musikdateien hinzu. Sie bleiben in diesem Browser und laufen auch bei gesperrtem Bildschirm weiter.",
+    "addFiles": "Musikdateien hinzufügen",
+    "added": "{count, plural, one {# Titel hinzugefügt} other {# Titel hinzugefügt}}",
+    "notAudio": "Dieser Browser kann die Datei nicht abspielen: {name}",
+    "storageFull": "Auf diesem Gerät ist nicht genug Speicherplatz für die Datei."
+  },
+  "auth": {
+    "welcome": "Willkommen bei Pi YouTube",
+    "google": "Weiter mit Google",
+    "guest": "Als Gast fortfahren",
+    "guestNote": "Auch als Gast kannst du Videos ansehen, suchen und Listen auf diesem Gerät speichern.",
+    "agree": "Wenn du fortfährst, stimmst du den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu.",
+    "notConfigured": "Die Google-Anmeldung ist auf diesem Server nicht eingerichtet. Trage die Google-Variablen und SESSION_SECRET in .env.local ein.",
+    "errors": {
+      "denied": "Du hast die Anmeldung mit Google abgebrochen.",
+      "expired": "Der Anmeldeversuch ist abgelaufen. Bitte versuche es erneut.",
+      "failed": "Google konnte die Anmeldung nicht abschließen. Bitte versuche es erneut."
+    }
+  },
+  "account": {
+    "title": "Verbundene Konten",
+    "google": "Google-Konto",
+    "youtube": "YouTube-Konto",
+    "notSignedIn": "Nicht angemeldet",
+    "notConnected": "Nicht verbunden",
+    "signInFirst": "Melde dich an, bevor du YouTube verbindest.",
+    "connect": "YouTube verbinden",
+    "connectHint": "Nur ansehen: deine Abos, Playlists und Videos, die du magst, lesen.",
+    "allowManage": "Verwalten erlauben",
+    "manageHint": "Fügt die Berechtigung hinzu, zu liken, zu kommentieren, zu abonnieren und Playlists zu bearbeiten.",
+    "reconnect": "Neu verbinden",
+    "disconnect": "Trennen",
+    "permissions": "Erteilte Berechtigungen",
+    "permissionRead": "YouTube-Daten ansehen",
+    "permissionManage": "YouTube-Daten verwalten",
+    "signOut": "Abmelden",
+    "likedEmpty": "Du hast auf YouTube noch keine Videos gelikt.",
+    "likedConnect": "Verbinde YouTube, um die Videos zu sehen, die du magst."
+  },
+  "notices": {
+    "markRead": "Alle löschen",
+    "signedIn": "Angemeldet als {name}",
+    "youtubeConnected": "YouTube verbunden",
+    "youtubeDisconnected": "YouTube getrennt",
+    "permissionExpired": "Der YouTube-Zugriff ist abgelaufen. Bitte verbinde dein Konto neu.",
+    "playlistCreated": "Playlist „{name}“ erstellt",
+    "playbackError": "„{name}“ konnte nicht abgespielt werden"
+  },
+  "legal": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "termsBody": {
+      "p1": "Pi YouTube hilft dir, Inhalte von YouTube zu finden, anzusehen und zu ordnen. Videos laufen im offiziellen YouTube-Player und gehören ihren Eigentümern.",
+      "p2": "Bei der Nutzung von Pi YouTube gelten für dich auch die Nutzungsbedingungen von YouTube.",
+      "p3": "Verwende Pi YouTube nicht, um Videos herunterzuladen, Audio zu extrahieren, Werbung zu blockieren oder Beschränkungen von YouTube zu umgehen.",
+      "p4": "Füge nur Musikdateien hinzu, die du verwenden darfst."
+    },
+    "privacyBody": {
+      "p1": "Dein Wiedergabeverlauf, Suchverlauf, deine Playlists, Favoriten, Musikdateien und Einstellungen werden in deinem Browser gespeichert und nicht an unseren Server gesendet.",
+      "p2": "Wenn du dich anmeldest, werden dein Google-Name, deine E-Mail-Adresse und dein Profilbild in einem verschlüsselten Cookie in deinem Browser gespeichert. Wir speichern sie nicht in einer Datenbank.",
+      "p3": "Wenn du YouTube verbindest, werden auch die Zugriffstokens in einem verschlüsselten Cookie gespeichert und nur für Aktionen verwendet, die du über YouTube API Services anforderst.",
+      "p4": "Du kannst YouTube jederzeit in den Einstellungen oder auf der Seite für Sicherheitsberechtigungen von Google trennen und die Daten auf deinem Gerät löschen.",
+      "p5": "Der YouTube-Player kann Daten gemäß der Datenschutzerklärung von Google erheben."
+    },
+    "googlePermissions": "Seite für Sicherheitsberechtigungen von Google"
+  }
+}

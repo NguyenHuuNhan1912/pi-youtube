@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* A phone on its side: too low to stack a video and its controls. */
+@custom-variant short (@media (max-height: 34rem) and (orientation: landscape));
+
+/* Matches while the desktop sidebar shows its labels. */
+@custom-variant rail-open {
+  @media (min-width: 1024px) {
+    &:where(:root:not([data-sidebar="collapsed"]) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #f8faf9;
+  --surface-elevated: #ffffff;
+  --foreground: #17231a;
+  --muted-foreground: #617064;
+  --border: #e5eae6;
+  --hover: #edf2ee;
+
+  --primary: #16a34a;
+  --primary-hover: #22c55e;
+  --primary-foreground: #04170b;
+  --primary-soft: #dcfce7;
+  --primary-soft-foreground: #14532d;
+  --primary-text: #15803d;
+  --destructive: #b42318;
+  --scrim: rgb(4 12 7 / 0.55);
+
+  --radius: 0.75rem;
+  --header-h: 4rem;
+  --bottom-nav-h: 3.75rem;
+  --rail-w: 0px;
+}
+
+/* Also for a part of the page that is always dark. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0b0f0c;
+  --surface: #121914;
+  --surface-elevated: #19231c;
+  --foreground: #f0fdf4;
+  --muted-foreground: #a3b3a7;
+  --border: #26332a;
+  --hover: #1f2b23;
+
+  --primary-soft: #14532d;
+  --primary-soft-foreground: #dcfce7;
+  --primary-text: #22c55e;
+  --destructive: #ff8a7a;
+}
+
+/* Alternative accents. Green is the brand and the default. */
+:root[data-accent="teal"] {
+  --primary: #0d9b8f;
+  --primary-hover: #14b8a6;
+  --primary-foreground: #021512;
+  --primary-soft: #ccfbf1;
+  --primary-soft-foreground: #134e4a;
+  --primary-text: #0f766e;
+}
+:root[data-accent="teal"][data-theme="dark"],
+:root[data-accent="teal"] [data-theme="dark"] {
+  --primary-soft: #134e4a;
+  --primary-soft-foreground: #ccfbf1;
+  --primary-text: #2dd4bf;
+}
+:root[data-accent="violet"] {
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-foreground: #160a33;
+  --primary-soft: #ede9fe;
+  --primary-soft-foreground: #4c1d95;
+  --primary-text: #6d28d9;
+}
+:root[data-accent="violet"][data-theme="dark"],
+:root[data-accent="violet"] [data-theme="dark"] {
+  --primary-soft: #4c1d95;
+  --primary-soft-foreground: #ede9fe;
+  --primary-text: #c4b5fd;
+}
+
+:root {
+  --card-min: 17rem;
+}
+:root[data-density="compact"] {
+  --card-min: 10rem;
+}
+@media (min-width: 640px) {
+  :root[data-density="compact"] {
+    --card-min: 13rem;
+  }
+}
+@media (min-width: 1536px) {
+  :root:not([data-density="compact"]) {
+    --card-min: 20rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --rail-w: 4.75rem;
+    --bottom-nav-h: 0px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root:not([data-sidebar="collapsed"]) {
+    --rail-w: 15rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-hover: var(--hover);
+  --color-scrim: var(--scrim);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-destructive: var(--destructive);
+
+  /* Names shadcn/ui components expect, mapped onto the tokens above. */
+  --color-popover: var(--surface-elevated);
+  --color-popover-foreground: var(--foreground);
+  --color-card: var(--surface-elevated);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--hover);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--foreground);
+  --color-secondary: var(--hover);
+  --color-secondary-foreground: var(--foreground);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-be-vietnam), system-ui, "Noto Sans", sans-serif;
+  --font-numeric: var(--font-geist), system-ui, sans-serif;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@utility video-grid {
+  display: grid;
+  gap: 2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+}
+
+/* The list of a <select>. Browsers without base-select keep their own list. */
+@utility select-menu {
+  appearance: none;
+
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+    & {
+      display: inline-flex;
+      align-items: center;
+    }
+    &::picker-icon {
+      display: none;
+    }
+    &::picker(select) {
+      margin-block: 0.375rem;
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      padding: 0.375rem;
+      background: var(--surface-elevated);
+      color: var(--foreground);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    }
+    & option {
+      min-height: 2.25rem;
+      border-radius: 0.5rem;
+      padding: 0 0.75rem;
+      cursor: pointer;
+    }
+    & option:is(:hover, :focus-visible) {
+      outline: none;
+      background: var(--hover);
+    }
+    & option:checked {
+      background: var(--primary-soft);
+      color: var(--primary-soft-foreground);
+    }
+    & option::checkmark {
+      display: none;
+    }
+  }
+}
+
+/* Skips rendering work for cards that are far off screen. */
+@utility offscreen-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  button:not(:disabled),
+  [role="menuitemradio"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-foreground);
+  }
+}
+
+/* Theme change: one cross-fade of the page instead of animating every element. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
